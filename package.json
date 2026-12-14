@@ -1,0 +1,14 @@
+{
+  "name": "data-quality-lab",
+  "version": "1.0.0",
+  "description": "Statistical data-quality toolkit for sensor and annotation pipelines: agreement, acceptance sampling, drift, fault detection, release gates.",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit --target es2022 --moduleResolution bundler --module esnext --strict --lib es2022,dom src/main.ts",
+    "test": "esbuild src/test.ts --bundle --platform=node --outfile=dist/test.js --log-level=warning && node dist/test.js",
+    "crosscheck": "python3 -I python/crosscheck.py",
+    "build": "node build.mjs",
+    "verify": "npm run typecheck && npm run build && npm run crosscheck"
+  },
+  "devDependencies": { "esbuild": "^0.28.0", "typescript": "^7.0.0" }
+}

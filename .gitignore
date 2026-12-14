@@ -1,0 +1,4 @@
+node_modules/
+dist/test.js
+dist/ts_values.json
+__pycache__/
